@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkpoint-5</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <section class="container my-5">
+
+        <div class="bg-success p-3 mt-3 rounded text-center">
+            <h1 class="display-5 text-light">Registro da Venda</h1>
+        </div>
+
+        <form id="finalizarCompra" name="finalizarCompra" method="post" action="">
+
+            <div class="row">
+
+                <div class="my-2 col-md-6">
+                    <label for="NomeCliente" class="form-label" >Nome do cliente</label>
+                    <input type="text" id="NomeCliente" name="NomeCliente" class="form-control" placeholder="Ex: Victor"
+                        maxlength="50" required>
+                </div>
+
+                <div class="my-2 col-md-6">
+                    <label for="email" class="form-label">Email do cliente</label>
+                    <input type="email" name="email" id="email" class="form-control"
+                        placeholder="Ex: seuemail@email.com" maxlength="50" required>
+                </div>
+
+                <div class="my-2 col-md-4">
+                    <label for="tipoCliente" class="form-label">Tipo de Cliente</label>
+                    <select name="tipoCliente" id="tipoCliente" class="form-select">
+                        <option value="0" disabled selected>Selecione o tipo de cliente</option>
+                        <option value="cliente A">Cliente A</option>
+                        <option value="cliente B">Cliente B</option>
+                        <option value="cliente C">Cliente C</option>
+                    </select>
+                </div>
+
+                <div class="my-2 col-md-4">
+                    <label for="produtoApple" class="form-label">Produto Apple</label>
+                    <select name="produtoApple" id="produtoApple" class="form-select">
+                        <option value="0" disabled selected>Selecione o Produto Apple</option>
+                        <option value="8999.99">MacBook Air M3 — R$ 8.999,99</option>
+                        <option value="7499.00">iPhone 15 Pro — R$ 7.499,00</option>
+                        <option value="6299.00">iPad Air 5ª Geração — R$ 6.299,00</option>
+                        <option value="4499.90">Apple Watch Series 9 — R$ 4.499,90</option>
+                        <option value="2499.90">AirPods Pro 2ª Geração — R$ 2.499,90</option>
+                    </select>
+                </div>
+
+                <div class="my-2 col-md-4">
+                    <label for="numParcelas" class="form-label">Número de parcelas</label>
+                    <select name="numParcelas" id="numParcelas" class="form-select">
+                        <option value="0" disabled selected>Selecione o Número de parcelas</option>
+                        <option value="1">1x</option>
+                        <option value="2">2x</option>
+                        <option value="3">3x</option>
+                        <option value="4">4x</option>
+                    </select>
+                </div>
+
+                <div class="my-4 d-flex justify-content-end">
+                    <button type="submit" name="btnFinalizarCompra" id="btnFinalizarCompra"
+                    class="btn btn-success">Finalizar Compra</button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <div class="table">
+
+            <table class="table table-bordered table-striped table-hover text-center">
+
+                <thead class="table-success">
+
+                    <tr>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Tipo de cliente</th>
+                        <th>Produto</th>
+                        <th>Número de parcelas</th>
+                        <th>Preço original</th>
+                        <th>Valor do desconto aplicado</th>
+                        <th>Valor final</th>
+                        <th>Parcelado</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="dadosCompra"></tbody>                
+                <tfoot class="table-dark">
+                    <tr>
+                        <td colspan="9" id="dataAtualizacao">Dados atualizados em: </td>
+                    </tr>
+                </tfoot>
+
+            </table>
+
+        </div>
+
+    </section>
+
+
+
+
+    <script src="./js/criarConta.js"></script>
+</body>
+</html>
